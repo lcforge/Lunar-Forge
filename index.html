@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Lunar Forge — a community-built Minecraft 1.8.9 project.">
+  <title>Lunar Forge — Minecraft 1.8.9</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#0c1422;--text:#f4f7ff;--muted:#9ba9c0;--blue:#67a8ff;--line:rgba(167,195,235,.14)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,13,24,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.02em}.brand img{width:36px;height:36px;object-fit:contain}
+    .links{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:14px}.links a:hover{color:white}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border-radius:9px;background:#dceaff;color:#07101e;font-weight:750;font-size:14px;transition:transform .18s,background .18s}.nav-cta:hover,.button:hover{transform:translateY(-2px);background:white}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:8px 11px;font-size:18px}
+    .hero{position:relative;overflow:hidden;padding:112px 0 100px;background:radial-gradient(ellipse at 78% 25%,rgba(54,116,203,.24),transparent 38%),linear-gradient(115deg,#0a1221 0%,#101d32 58%,#0a1221 100%)}
+    .hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(8,13,24,.96),rgba(8,13,24,.68)),url("Resources/1.8.9/assets/lunar/backgrounds/post-default-403x171.png");background-size:cover;background-position:center;opacity:.22;pointer-events:none}
+    .hero-inner{position:relative;z-index:1;max-width:760px}.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid rgba(125,177,255,.28);border-radius:99px;padding:6px 12px;color:#b9d6ff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:#7db7ff;box-shadow:0 0 14px #7db7ff}.hero h1{font-size:clamp(44px,7vw,78px);line-height:1.02;letter-spacing:-.055em;margin:25px 0 20px}.hero h1 span{color:#83b9ff}.hero p{max-width:620px;color:#b2bfd3;font-size:18px;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.button.secondary{background:rgba(255,255,255,.07);border:1px solid var(--line);color:white}.button.secondary:hover{background:rgba(255,255,255,.13)}
+    .hero-note{margin-top:25px;color:#8798b2;font-size:12px}
+    section{padding:82px 0}.section-head{max-width:650px;margin-bottom:34px}.kicker{color:#83b9ff;text-transform:uppercase;letter-spacing:.14em;font-weight:800;font-size:11px}.section-head h2{font-size:clamp(30px,4vw,43px);letter-spacing:-.04em;line-height:1.12;margin:10px 0 12px}.section-head p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(19,31,51,.92),rgba(12,20,34,.92));min-height:185px}.card img{width:38px;height:38px;object-fit:contain;margin-bottom:16px}.card h3{font-size:17px;margin:0 0 7px}.card p{font-size:14px;color:var(--muted);margin:0}
+    .showcase{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}.showcase-art{min-height:310px;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(140deg,#162943,#0c1422);display:flex;align-items:center;justify-content:center;position:relative}.showcase-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.78}.showcase-art .mark{position:relative;z-index:1;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 8px 25px #000)}
+    .showcase-copy p{color:var(--muted)}.specs{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.spec{border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:#c4d4eb;font-size:13px}
+    .cta{padding:36px;border-radius:18px;border:1px solid rgba(130,183,255,.2);background:radial-gradient(ellipse at 85% 15%,rgba(65,127,214,.2),transparent 42%),#101b2d;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{margin:0 0 7px;font-size:26px;letter-spacing:-.03em}.cta p{margin:0;color:var(--muted);font-size:14px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#8493aa;font-size:13px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot a:hover{color:white}
+    @media(max-width:760px){.links{display:none;position:absolute;top:72px;left:0;right:0;background:#0b1321;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{padding:82px 0 75px}.grid{grid-template-columns:1fr}.showcase{grid-template-columns:1fr}.showcase-art{min-height:230px}.cta{align-items:flex-start;flex-direction:column}section{padding:64px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="Resources/1.8.9/assets/lunar/animatedlogo/128/logo_128_no_stars.png" alt=""><span>LUNAR FORGE</span></a>
+    <nav class="links" id="navlinks"><a href="#features">Features</a><a href="#project">The project</a><a href="#resources">Resources</a><a href="https://github.com/lcforge/Lunar-Forge">Source</a></nav>
+    <a class="nav-cta" href="https://github.com/lcforge/Lunar-Forge">View on GitHub ↗</a>
+    <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="eyebrow"><span class="dot"></span> Minecraft 1.8.9 project</div>
+      <h1>Your game.<br><span>Your way.</span></h1>
+      <p>Lunar Forge is a community-built Minecraft project focused on the 1.8.9 experience, with its own repository of resources and client-side features.</p>
+      <div class="actions"><a class="button" href="https://github.com/lcforge/Lunar-Forge">Explore the source ↗</a><a class="button secondary" href="https://github.com/lcforge/Lunar-Forge/releases">Releases</a></div>
+      <div class="hero-note">Open-source project · Minecraft 1.8.9 resources</div>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Built around the experience</div><h2>A familiar feel, built by the community.</h2><p>Explore the project and the resource collection already maintained in this repository.</p></div>
+      <div class="grid">
+        <article class="card"><img src="Resources/1.8.9/assets/lunar/icons/features/crosshair-52x52.png" alt=""><h3>PvP-focused visuals</h3><p>Resource files for familiar 1.8.9 visual elements and in-game customization.</p></article>
+        <article class="card"><img src="Resources/1.8.9/assets/lunar/icons/features/keystrokes-52x52.png" alt=""><h3>HUD resources</h3><p>Icons and supporting assets for heads-up display components.</p></article>
+        <article class="card"><img src="Resources/1.8.9/assets/lunar/icons/features/armorstatus-52x52.png" alt=""><h3>Client resources</h3><p>Organized textures, fonts, language files, profiles and other project resources.</p></article>
+      </div>
+    </div>
+  </section>
+  <section id="project">
+    <div class="wrap showcase">
+      <div class="showcase-art"><img src="Resources/1.8.9/assets/lunar/backgrounds/post-default-403x171.png" alt="Existing Lunar Forge repository background asset"><img class="mark" src="Resources/1.8.9/assets/lunar/animatedlogo/128/logo_128_no_stars.png" alt="Project logo"></div>
+      <div class="showcase-copy"><div class="kicker">About Lunar Forge</div><h2>One project. One source of truth.</h2><p>This page is part of the <strong>lcforge/Lunar-Forge</strong> repository. The site uses artwork already present in its <code>Resources/1.8.9/assets</code> folder—no outside client artwork or generated replacement assets.</p><p>The repository is the place to follow source changes, inspect resources and check published releases.</p><div class="specs"><span class="spec">Minecraft 1.8.9</span><span class="spec">Repository resources</span><span class="spec">Community project</span></div></div>
+    </div>
+  </section>
+  <section id="resources">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Get involved</div><h2>Everything starts in the repository.</h2><p>Check the current source and releases directly. A download is only shown when a release has actually been published.</p></div>
+      <div class="cta"><div><h2>Follow Lunar Forge on GitHub</h2><p>Browse the project, report issues and keep up with updates.</p></div><div class="actions"><a class="button" href="https://github.com/lcforge/Lunar-Forge">Open repository ↗</a><a class="button secondary" href="https://github.com/lcforge/Lunar-Forge/releases">View releases ↗</a></div></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Lunar Forge community project.</span><span><a href="https://github.com/lcforge/Lunar-Forge">GitHub</a> · Minecraft 1.8.9</span></div></footer>
+<script>
+  const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+  menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
